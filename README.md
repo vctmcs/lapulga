@@ -79,6 +79,10 @@ Los filtros 2 y 3 se pueden apagar con `IA_TEXTO=0` o `IA_IMAGEN=0` en `.env`. S
 - El perfil muestra el promedio y el número de reseñas por separado: como vendedor y como comprador.
 - El comentario pasa por los mismos filtros de texto que las publicaciones; si se marca, queda oculto en revisión. Cualquier usuario puede reportar una reseña. Si el administrador confirma, la reseña se elimina y su autor recibe un strike.
 
+## Anuncios
+
+En pantallas de 1440 px o más aparecen dos espacios verticales de 160 × 600 a los lados del marco; en el panel de administración no se muestran. Sin configuración muestran anuncios propios («anúnciate aquí» y una invitación a publicar). Para usar Google AdSense se llenan `ADSENSE_CLIENT`, `ADSENSE_SLOT_IZQ` y `ADSENSE_SLOT_DER` en `.env`; con `ANUNCIOS=0` se ocultan.
+
 ## Estructura
 
 ```

@@ -15,6 +15,9 @@
     })();
   </script>
   <link rel="stylesheet" href="/css/app.css">
+  <% if (anuncios.activo && anuncios.cliente) { %>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= anuncios.cliente %>" crossorigin="anonymous"></script>
+  <% } %>
 </head>
 <body>
 <%
@@ -26,6 +29,8 @@
     return 'aria-current="page"';
   };
 %>
+<div class="con-anuncios">
+<% if (anuncios.activo) { %><%- include('anuncio', { lado: 'izquierdo' }) %><% } %>
 <div class="marco">
 
 <aside class="lateral">

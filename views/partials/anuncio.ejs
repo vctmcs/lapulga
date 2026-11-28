@@ -1,0 +1,22 @@
+<aside class="anuncio anuncio--<%= lado %>" aria-label="Publicidad">
+  <span class="anuncio__marca">publicidad</span>
+  <% if (anuncios.cliente && anuncios[lado]) { %>
+    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px"
+         data-ad-client="<%= anuncios.cliente %>" data-ad-slot="<%= anuncios[lado] %>"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <% } else if (lado === 'izquierdo') { %>
+    <a class="anuncio__propio" href="<%= anuncios.contacto ? 'mailto:' + anuncios.contacto + '?subject=Anuncio en La Pulga' : '/ayuda#anunciate' %>">
+      <span class="anuncio__titulo">anúnciate aquí</span>
+      <span class="anuncio__texto">Tu negocio frente a la gente que compra y vende cerca de ti.</span>
+      <span class="anuncio__medida">160 × 600</span>
+      <span class="anuncio__boton">contáctanos</span>
+    </a>
+  <% } else { %>
+    <a class="anuncio__propio anuncio__propio--rojo" href="<%= usuario ? (usuario.rol === 'vendedor' ? '/publicaciones/nueva' : '/cuenta') : '/registro?rol=vendedor' %>">
+      <span class="anuncio__titulo">¿tienes algo guardado?</span>
+      <span class="anuncio__texto">Véndelo o regálalo en la pulga. Publicar es gratis.</span>
+      <span class="anuncio__medida">sin comisiones</span>
+      <span class="anuncio__boton">publicar</span>
+    </a>
+  <% } %>
+</aside>

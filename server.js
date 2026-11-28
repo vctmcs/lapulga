@@ -26,6 +26,14 @@ app.use((req, res, next) => {
   res.locals.query = req.query;
   res.locals.usuario = null;
   res.locals.flash = [];
+  // Espacios publicitarios a los lados (no se muestran en el panel de administración)
+  res.locals.anuncios = {
+    activo: process.env.ANUNCIOS !== '0' && !req.path.startsWith('/admin'),
+    cliente: process.env.ADSENSE_CLIENT || '',
+    izquierdo: process.env.ADSENSE_SLOT_IZQ || '',
+    derecho: process.env.ADSENSE_SLOT_DER || '',
+    contacto: process.env.ANUNCIOS_CONTACTO || '',
+  };
   next();
 });
 
