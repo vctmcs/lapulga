@@ -229,6 +229,10 @@
     }
   });
 
+  // Tiempo mínimo que se ve el esqueleto antes de cambiar de página (milisegundos).
+  // Si la persona pidió reducir animaciones en su sistema, se navega de inmediato.
+  const ESPERA = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650;
+
   // Estructura anticipada: según la página de destino se muestra su esqueleto
   const tipoDeRuta = (url) => {
     const p = url.pathname;
@@ -252,14 +256,18 @@
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.pathname.startsWith('/uploads/')) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
     mostrarEsqueleto(url);
+    setTimeout(() => { location.href = url.href; }, ESPERA);
   });
 
   // Búsquedas y filtros (formularios GET) también anticipan el listado
   document.addEventListener('submit', (e) => {
     const f = e.target;
     if (e.defaultPrevented || (f.method || 'get').toLowerCase() !== 'get') return;
+    e.preventDefault();
     mostrarEsqueleto(new URL(f.action, location.href));
+    setTimeout(() => f.submit(), ESPERA);
   });
 
   // Al volver con el botón "atrás" la página sale de la caché: se quita el esqueleto
