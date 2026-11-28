@@ -54,7 +54,7 @@
               <label class="foto">
                 <input type="checkbox" name="quitar_imagen" value="<%= img.id %>" <%= marcadas.includes(String(img.id)) ? 'checked' : '' %> style="display:none">
                 <img src="/uploads/<%= img.ruta %>" alt="foto <%= i + 1 %>">
-                <%= i === 0 ? 'portada · ' : '' %><span style="text-decoration:underline;cursor:pointer;color:#e00000">quitar</span>
+                <%= i === 0 ? 'portada · ' : '' %><span style="text-decoration:underline;cursor:pointer;color:var(--rojo)">quitar</span>
               </label>
             <% }) %>
           </div>

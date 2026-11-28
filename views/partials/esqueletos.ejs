@@ -1,0 +1,34 @@
+<%# Estructura anticipada: al navegar se muestra el esqueleto de la página que viene %>
+<div class="capa-esqueleto" aria-hidden="true">
+  <div class="esqueleto" data-esqueleto="lista" hidden>
+    <span class="hueso hueso-titulo"></span>
+    <span class="hueso hueso-linea hueso-medio"></span>
+    <div class="lista" style="margin-top:18px">
+      <% for (let i = 0; i < 6; i++) { %>
+        <div class="item"><span class="hueso hueso-foto"></span><span class="hueso hueso-linea"></span><span class="hueso hueso-linea hueso-chico"></span><span class="hueso hueso-linea hueso-medio"></span></div>
+      <% } %>
+    </div>
+  </div>
+  <div class="esqueleto" data-esqueleto="detalle" hidden>
+    <span class="hueso hueso-linea hueso-chico"></span>
+    <div class="detalle" style="margin-top:12px">
+      <span class="hueso hueso-cuadro"></span>
+      <div>
+        <span class="hueso hueso-titulo" style="width:85%"></span>
+        <span class="hueso hueso-linea hueso-chico"></span>
+        <span class="hueso hueso-linea hueso-medio"></span>
+        <span class="hueso hueso-caja"></span>
+        <span class="hueso hueso-linea"></span><span class="hueso hueso-linea"></span><span class="hueso hueso-linea hueso-medio"></span>
+      </div>
+    </div>
+  </div>
+  <div class="esqueleto" data-esqueleto="tabla" hidden>
+    <span class="hueso hueso-titulo"></span>
+    <span class="hueso hueso-linea hueso-medio" style="margin-bottom:18px"></span>
+    <% for (let i = 0; i < 6; i++) { %><span class="hueso" style="height:42px;margin:0 0 6px"></span><% } %>
+  </div>
+  <div class="esqueleto" data-esqueleto="forma" hidden style="max-width:640px;margin:0 auto">
+    <span class="hueso hueso-titulo" style="margin:0 auto 18px"></span>
+    <% for (let i = 0; i < 5; i++) { %><span class="hueso hueso-linea hueso-chico"></span><span class="hueso hueso-campo"></span><% } %>
+  </div>
+</div>

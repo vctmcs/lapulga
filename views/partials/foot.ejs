@@ -1,11 +1,12 @@
 </main>
 
-<p class="pie">
-  la pulga &middot; compra, vende y dona sin intermediarios &middot; <a href="/ayuda">reglas</a><br>
-  &copy; <%= new Date().getFullYear() %> &middot; proyecto de portafolio
-</p>
+<%- include('esqueletos') %>
 
-</div>
+<footer class="pie">
+  <span>la pulga &middot; compra, vende y dona sin intermediarios &middot; &copy; <%= new Date().getFullYear() %></span>
+  <span><a href="/ayuda">reglas</a> &middot; <a href="#" data-alternar-tema role="button">modo oscuro</a></span>
+</footer>
+
 </div>
 </div>
 <script src="/js/app.js" defer></script>

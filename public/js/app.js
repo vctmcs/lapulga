@@ -170,6 +170,8 @@
       boton.disabled = true;
       const texto = boton.textContent;
       boton.textContent = 'cargando...';
+      datos.innerHTML = '<span class="hueso hueso-linea hueso-medio"></span><span class="hueso hueso-linea hueso-medio"></span>';
+      datos.hidden = false;
       try {
         const r = await fetch(`/publicaciones/${caja.dataset.id}/contacto`, {
           method: 'POST',
@@ -193,5 +195,75 @@
         datos.hidden = false;
       }
     });
+  });
+})();
+
+// ---------- Modo oscuro, skeleton screens y transiciones ----------
+(() => {
+  const html = document.documentElement;
+
+  // Enlace del pie: alterna el tema y lo recuerda en este navegador
+  const enlaceTema = document.querySelector('[data-alternar-tema]');
+  const pintarTema = () => {
+    if (enlaceTema) enlaceTema.textContent = html.getAttribute('data-tema') === 'oscuro' ? 'modo claro' : 'modo oscuro';
+  };
+  if (enlaceTema) {
+    enlaceTema.addEventListener('click', (e) => {
+      e.preventDefault();
+      const oscuro = html.getAttribute('data-tema') !== 'oscuro';
+      if (oscuro) html.setAttribute('data-tema', 'oscuro');
+      else html.removeAttribute('data-tema');
+      try { localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro'); } catch (err) { /* modo privado */ }
+      pintarTema();
+    });
+    pintarTema();
+  }
+
+  // Imágenes: el placeholder gris con brillo se quita cuando la foto termina de cargar
+  const lista = (img) => img.closest('.esq')?.classList.add('lista-img');
+  document.querySelectorAll('.esq img').forEach((img) => {
+    if (img.complete && img.naturalWidth) lista(img);
+    else {
+      img.addEventListener('load', () => lista(img), { once: true });
+      img.addEventListener('error', () => lista(img), { once: true });
+    }
+  });
+
+  // Estructura anticipada: según la página de destino se muestra su esqueleto
+  const tipoDeRuta = (url) => {
+    const p = url.pathname;
+    if (/^\/publicaciones\/\d+$/.test(p)) return 'detalle';
+    if (/^\/(login|registro|cuenta)$/.test(p) || /^\/publicaciones\/(nueva|\d+\/editar)$/.test(p) || /^\/resenas\/(nueva|\d+\/editar)$/.test(p)) return 'forma';
+    if (/^\/(mis-publicaciones|resenas|admin)/.test(p) || /\/consultas$/.test(p) || p === '/ayuda') return 'tabla';
+    return 'lista';
+  };
+
+  const mostrarEsqueleto = (url) => {
+    const tipo = tipoDeRuta(url);
+    document.querySelectorAll('[data-esqueleto]').forEach((e) => { e.hidden = e.dataset.esqueleto !== tipo; });
+    document.body.classList.add('navegando');
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self') return;
+    if (a.hasAttribute('download') || a.getAttribute('href').startsWith('#')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname.startsWith('/uploads/')) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    mostrarEsqueleto(url);
+  });
+
+  // Búsquedas y filtros (formularios GET) también anticipan el listado
+  document.addEventListener('submit', (e) => {
+    const f = e.target;
+    if (e.defaultPrevented || (f.method || 'get').toLowerCase() !== 'get') return;
+    mostrarEsqueleto(new URL(f.action, location.href));
+  });
+
+  // Al volver con el botón "atrás" la página sale de la caché: se quita el esqueleto
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.body.classList.remove('navegando');
   });
 })();

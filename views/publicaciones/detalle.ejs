@@ -13,13 +13,13 @@
 
 <div class="detalle">
   <div data-galeria>
-    <div class="principal">
+    <div class="principal esq">
       <img src="<%= imagenes.length ? '/uploads/' + imagenes[0].ruta : '/img/sin-foto.svg' %>" alt="<%= pub.titulo %>" data-galeria-principal>
     </div>
     <% if (imagenes.length > 1) { %>
       <div class="miniaturas">
         <% imagenes.forEach((img, i) => { %>
-          <button type="button" data-src="/uploads/<%= img.ruta %>" aria-current="<%= i === 0 %>" aria-label="foto <%= i + 1 %>"><img src="/uploads/<%= img.ruta %>" alt="" loading="lazy"></button>
+          <button type="button" class="esq" data-src="/uploads/<%= img.ruta %>" aria-current="<%= i === 0 %>" aria-label="foto <%= i + 1 %>"><img src="/uploads/<%= img.ruta %>" alt="" loading="lazy"></button>
         <% }) %>
       </div>
     <% } %>
@@ -73,7 +73,7 @@
         </form>
       <% } else { %>
         <details>
-          <summary class="chico" style="cursor:pointer;color:#666">reportar esta publicación</summary>
+          <summary class="chico" style="cursor:pointer;color:var(--texto-2)">reportar esta publicación</summary>
           <form action="/publicaciones/<%= pub.id %>/reportar" method="post" style="margin-top:6px">
             <select name="motivo" required>
               <% Object.entries(motivos).forEach(([k, v]) => { %><option value="<%= k %>"><%= v %></option><% }) %>

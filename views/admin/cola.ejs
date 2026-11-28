@@ -15,7 +15,7 @@
     <small class="gris">
       <%= c.estado === 'en_revision' ? 'OCULTA - en revisión' : 'visible (reporte de usuario)' %> &middot;
       de <a href="/usuarios/<%= c.usuario_id %>"><%= c.usuario %></a> (<%= c.email %>) &middot;
-      strikes: <span style="color:<%= c.strikes ? '#e00000' : 'inherit' %>"><%= c.strikes %>/3</span> &middot;
+      strikes: <span style="color:<%= c.strikes ? 'var(--rojo)' : 'inherit' %>"><%= c.strikes %>/3</span> &middot;
       primer reporte <%= f.hace(c.primer_reporte) %>
     </small>
 
@@ -33,7 +33,7 @@
 
     <% if (c.imagenes.length) { %>
       <div class="imagenes">
-        <% c.imagenes.forEach(img => { %><a href="/uploads/<%= img.ruta %>" target="_blank" rel="noopener"><img src="/uploads/<%= img.ruta %>" alt=""></a><% }) %>
+        <% c.imagenes.forEach(img => { %><a class="esq" href="/uploads/<%= img.ruta %>" target="_blank" rel="noopener"><img src="/uploads/<%= img.ruta %>" alt=""></a><% }) %>
       </div>
     <% } %>
     <div class="texto"><%= c.descripcion %></div>

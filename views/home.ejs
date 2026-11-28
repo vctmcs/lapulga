@@ -11,11 +11,28 @@
 %>
 
 <% if (esPortada) { %>
-  <p class="intro">Lo que ya no usas, en manos de quien lo necesita: La Pulga reúne artículos usados en venta y donaciones de personas cerca de ti. El trato es directo, por teléfono o WhatsApp, y cada publicación pasa por una revisión.</p>
-  <hr>
-  <div class="titular">Regala lo que ya no usas</div>
-  <p class="centro"><a href="/?donacion=si">Ver donaciones...</a></p>
-  <hr>
+  <section class="portada">
+    <div>
+      <div class="portada__kicker">mercado de usados y donaciones</div>
+      <div class="portada__nombre">la pulga</div>
+      <p class="portada__lema">Lo que a ti te sobra, a alguien le hace falta.</p>
+      <p class="portada__texto">Vende lo que ya no usas o regálalo a quien lo necesite. Sin comisiones y sin chat: el trato es directo por teléfono o WhatsApp, y cada publicación pasa por una revisión.</p>
+    </div>
+    <svg viewBox="0 0 160 200" role="img" aria-label="Dibujo de una etiqueta de precio colgando de un hilo">
+      <path d="M80 4 C70 22 92 30 80 52" fill="none" stroke="var(--etiqueta-tinta)" stroke-width="2.4"/>
+      <circle cx="80" cy="4" r="3.4" fill="var(--etiqueta-tinta)"/>
+      <g transform="rotate(-14 80 120)">
+        <path d="M44 66 L80 46 L116 66 L116 186 L44 186 Z" fill="var(--etiqueta-papel)" stroke="var(--etiqueta-tinta)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 72 L80 55 L110 72 L110 180 L50 180 Z" fill="none" stroke="var(--etiqueta-tinta)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="80" cy="66" r="7" fill="var(--fondo)" stroke="var(--etiqueta-tinta)" stroke-width="2.2"/>
+        <text x="80" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="var(--rojo)" font-style="italic">$</text>
+        <text x="80" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="var(--etiqueta-tinta)" letter-spacing="1">SE VENDE</text>
+        <line x1="58" y1="152" x2="102" y2="152" stroke="var(--etiqueta-tinta)" stroke-opacity=".5" stroke-width="1"/>
+        <text x="80" y="169" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="var(--etiqueta-tinta)" font-style="italic">o se regala</text>
+      </g>
+    </svg>
+  </section>
+  <div class="banda"><b>Regala lo que ya no usas</b><a href="/?donacion=si">ver donaciones &rarr;</a></div>
 <% } %>
 
 <form class="buscar" action="/" method="get" role="search">
@@ -27,13 +44,15 @@
 </form>
 
 <div class="filtros">
+  <span class="etq">categoría</span>
   <a href="<%= url({ cat: '' }) %>" class="<%= !filtros.categoria ? 'actual' : '' %>">todas</a>
   <% categorias.forEach(c => { %> <b>|</b> <a href="<%= url({ cat: c.slug }) %>" class="<%= filtros.categoria === c.slug ? 'actual' : '' %>"><%= c.nombre.toLowerCase() %></a>&nbsp;<small class="gris">(<%= c.total %>)</small><% }) %>
   <br>
+  <span class="etq">mostrar</span>
   <a href="<%= url({ donacion: '' }) %>" class="<%= !filtros.donacion ? 'actual' : '' %>">todo</a> <b>|</b>
   <a href="<%= url({ donacion: 'no' }) %>" class="<%= filtros.donacion === 'no' ? 'actual' : '' %>">en venta</a> <b>|</b>
   <a href="<%= url({ donacion: 'si' }) %>" class="<%= filtros.donacion === 'si' ? 'actual' : '' %>">donaciones</a>
-  &nbsp;&nbsp;<span class="gris">ordenar:</span>
+  &nbsp;&nbsp;<span class="etq">ordenar</span>
   <a href="<%= url({ orden: '' }) %>" class="<%= filtros.orden === 'recientes' ? 'actual' : '' %>">recientes</a> <b>|</b>
   <a href="<%= url({ orden: 'precio_asc' }) %>" class="<%= filtros.orden === 'precio_asc' ? 'actual' : '' %>">más baratos</a> <b>|</b>
   <a href="<%= url({ orden: 'precio_desc' }) %>" class="<%= filtros.orden === 'precio_desc' ? 'actual' : '' %>">más caros</a>
