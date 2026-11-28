@@ -10,7 +10,9 @@
     // Se aplica antes de pintar la página para que el modo oscuro no parpadee
     (function () {
       var d = document.documentElement;
-      d.classList.add('js');
+      d.classList.add('js', 'cargando');
+      // Respaldo: si algo falla en app.js, el contenido aparece de todos modos
+      setTimeout(function () { d.classList.remove('cargando'); }, 4000);
       try { if (localStorage.getItem('tema') === 'oscuro') d.setAttribute('data-tema', 'oscuro'); } catch (e) {}
     })();
   </script>

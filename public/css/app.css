@@ -330,8 +330,71 @@ html:not(.js) .esq img { opacity: 1; }
 .hueso-caja { height: 110px; margin: 12px 0; }
 .hueso-campo { height: 34px; margin: 10px 0 16px; }
 
-.esqueleto { animation: aparecer .2s ease both; }
-.esqueleto .item { pointer-events: none; }
+
+
+/* =========================================================
+   Skeleton de la página real
+   Mientras <html> tiene la clase "cargando", cada título, texto, precio, control e
+   imagen se convierte en un bloque gris con brillo en su posición exacta.
+   ========================================================= */
+.cargando :is(main, .cabecera-int, .contenido > .msg) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cabecera-int a, .cabecera-int small, .msg, .cifras div, .promedios div, .texto, .fotos .foto, button, .boton, input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea, .zona-fotos, .selector-estrellas) {
+  color: transparent !important;
+  text-shadow: none !important;
+  text-decoration-color: transparent !important;
+  border-color: transparent !important;
+  background-color: var(--esq-base) !important;
+  background-image: linear-gradient(90deg, var(--esq-base) 0, var(--esq-brillo) 40%, var(--esq-base) 80%) !important;
+  background-size: 800px 100% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 3px;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+/* Los textos se dibujan como una barra por renglón, del ancho del texto */
+.cargando :is(main, .cabecera-int, .contenido > .msg) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cabecera-int a, .cabecera-int small, .msg, .cifras div, .promedios div, .texto, .fotos .foto) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0 20%, #000 20% 80%, transparent 80%);
+  mask-image: linear-gradient(to bottom, transparent 0 20%, #000 20% 80%, transparent 80%);
+  -webkit-mask-size: 100% 1lh;
+  mask-size: 100% 1lh;
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+}
+.cargando :is(main, .cabecera-int) :is(h1, h2, h3, .portada__nombre, .portada__kicker, .portada__lema, a.titulo, .precio, .dona, .cabecera-int a, .cabecera-int small) { width: fit-content; max-width: 100%; }
+/* Dentro de un bloque que ya es esqueleto, los elementos anidados no se repiten */
+.cargando :is(main, .cabecera-int, .contenido > .msg) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cabecera-int a, .cabecera-int small, .msg, .cifras div, .promedios div, .texto, .fotos .foto, button, .boton, input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea, .zona-fotos, .selector-estrellas) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cabecera-int a, .cabecera-int small, .msg, .cifras div, .promedios div, .texto, .fotos .foto, button, .boton, input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea, .zona-fotos, .selector-estrellas) {
+  background: none !important;
+  animation: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.cargando :is(main, .cabecera-int, .contenido > .msg) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cabecera-int a, .cabecera-int small, .msg, .cifras div, .promedios div, .texto, .fotos .foto, button, .boton, input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea, .zona-fotos, .selector-estrellas) :is(img, svg) { visibility: hidden; }
+.cargando :is(main, .cabecera-int) :is(h1, h2, h3, p, small, label, th, td:not(:has(input, select, textarea, button, img, .esq)), li, a:not(.esq), summary, a.titulo, .precio, .dona, .nuevo, .migas, .filtros, .datos, .estrellas, .contacto-dato, .descripcion, .portada__kicker, .portada__nombre, .portada__lema, .banda b, .banda a, .submenu a, .paginas a, .paginas span, .resena .cab, .ayuda, .error, .cifras div, .promedios div, .texto, .fotos .foto, button, .boton, select, .zona-fotos, .selector-estrellas) * {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+  border-color: transparent !important;
+}
+.cargando :is(main, .cabecera-int) ::placeholder { color: transparent !important; }
+.cargando .msg button { visibility: hidden; }
+/* Celdas de tabla: una sola barra arriba, no una por renglón */
+.cargando :is(main) :is(th, td) {
+  -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important;
+  -webkit-mask-size: 75% 1lh !important; mask-size: 75% 1lh !important;
+  -webkit-mask-origin: content-box; mask-origin: content-box;
+}
+.cargando main :is(input[type=checkbox], input[type=radio]) { opacity: 0; }
+/* Imágenes y dibujos: recuadro gris aunque la foto ya esté en caché */
+.cargando .esq { animation: shimmer 1.3s linear infinite; background-image: linear-gradient(90deg, var(--esq-base) 0, var(--esq-brillo) 40%, var(--esq-base) 80%); background-color: var(--esq-base); background-attachment: fixed; }
+.cargando .esq img { opacity: 0 !important; }
+.cargando .portada svg { background: var(--esq-base); border-radius: 3px; animation: shimmer 1.3s linear infinite; background-image: linear-gradient(90deg, var(--esq-base) 0, var(--esq-brillo) 40%, var(--esq-base) 80%); background-attachment: fixed; }
+.cargando .portada svg > * { visibility: hidden; }
+.cargando .banda { background: var(--suave); }
+.cargando .item, .cargando .caja, .cargando .caso, .cargando .tabla th, .cargando .tabla td { transition: none; }
+.cargando .tabla th { background: var(--suave); }
+
+/* Al quitar el esqueleto, el contenido aparece con un desvanecido */
+.revelado :is(main, .cabecera-int) { animation: aparecer .35s ease both; }
 
 /* =========================================================
    Transiciones
@@ -339,10 +402,6 @@ html:not(.js) .esq img { opacity: 1; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes desvanecer { to { opacity: 0; transform: translateY(-4px); } }
 
-main { animation: aparecer .35s ease both; }
-body.navegando main, body.navegando .contenido > .msg { display: none; }
-body.navegando .capa-esqueleto { display: block; }
-.capa-esqueleto { display: none; }
 
 /* Transición entre páginas del navegador (Chrome y Edge): la barra lateral se queda fija */
 @view-transition { navigation: auto; }

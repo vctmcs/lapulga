@@ -229,25 +229,18 @@
     }
   });
 
-  // Tiempo mínimo que se ve el esqueleto antes de cambiar de página (milisegundos).
-  // Si la persona pidió reducir animaciones en su sistema, se navega de inmediato.
+  // Skeleton de la página real: se queda al menos ESPERA milisegundos desde que empezó
+  // la carga y después se revela el contenido con un desvanecido.
+  // Si la persona pidió reducir animaciones en su sistema, se muestra de inmediato.
   const ESPERA = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650;
-
-  // Estructura anticipada: según la página de destino se muestra su esqueleto
-  const tipoDeRuta = (url) => {
-    const p = url.pathname;
-    if (/^\/publicaciones\/\d+$/.test(p)) return 'detalle';
-    if (/^\/(login|registro|cuenta)$/.test(p) || /^\/publicaciones\/(nueva|\d+\/editar)$/.test(p) || /^\/resenas\/(nueva|\d+\/editar)$/.test(p)) return 'forma';
-    if (/^\/(mis-publicaciones|resenas|admin)/.test(p) || /\/consultas$/.test(p) || p === '/ayuda') return 'tabla';
-    return 'lista';
+  const revelar = () => {
+    if (!html.classList.contains('cargando')) return;
+    html.classList.remove('cargando');
+    html.classList.add('revelado');
   };
+  setTimeout(revelar, Math.max(0, ESPERA - performance.now()));
 
-  const mostrarEsqueleto = (url) => {
-    const tipo = tipoDeRuta(url);
-    document.querySelectorAll('[data-esqueleto]').forEach((e) => { e.hidden = e.dataset.esqueleto !== tipo; });
-    document.body.classList.add('navegando');
-  };
-
+  // Al salir de la página se vuelve a mostrar el esqueleto mientras llega la siguiente
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -255,23 +248,12 @@
     if (a.hasAttribute('download') || a.getAttribute('href').startsWith('#')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.pathname.startsWith('/uploads/')) return;
-    if (url.pathname === location.pathname && url.search === location.search) return;
-    e.preventDefault();
-    mostrarEsqueleto(url);
-    setTimeout(() => { location.href = url.href; }, ESPERA);
-  });
-
-  // Búsquedas y filtros (formularios GET) también anticipan el listado
-  document.addEventListener('submit', (e) => {
-    const f = e.target;
-    if (e.defaultPrevented || (f.method || 'get').toLowerCase() !== 'get') return;
-    e.preventDefault();
-    mostrarEsqueleto(new URL(f.action, location.href));
-    setTimeout(() => f.submit(), ESPERA);
+    html.classList.remove('revelado');
+    html.classList.add('cargando');
   });
 
   // Al volver con el botón "atrás" la página sale de la caché: se quita el esqueleto
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) document.body.classList.remove('navegando');
+    if (e.persisted) revelar();
   });
 })();
